@@ -13,7 +13,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <meta property="og:image" content="https://corybaer118.github.io/buildingbutlernyc/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Building Butler",
+    "description": "Concierge-style building management for New York City owners, boards and property managers: collections, repairs, owner reporting, bill pay, documents and energy.",
+    "url": "https://corybaer118.github.io/buildingbutlernyc/",
+    "areaServed": ["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island", "Long Island"],
+    "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US" }
+  }
+  </script>
 </head>
 <body>
 
@@ -34,8 +47,9 @@
       <nav class="nav__menu" id="menu" aria-label="Main">
         <a href="#service">The Service</a>
         <a href="#handle">What We Handle</a>
-        <a href="#approach">Our Approach</a>
+        <a href="#levels">Levels</a>
         <a href="#discretion">Discretion</a>
+        <a href="#faq">Questions</a>
         <a class="btn btn--line" href="#contact">Request a Consultation</a>
       </nav>
     </div>
@@ -55,6 +69,9 @@
           <a class="btn btn--ghost" href="#service">Discover the Service</a>
         </div>
       </div>
+      <svg class="hero__skyline" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 260V214h46v-30h38v30h22v-62h54v62h18v-96h12v-18h40v18h12v96h26v-48h48v48h20v-74h30v-20h24v20h30v74h24v-36h40v36h18v-120h20l8-24 8 24h20v120h22v-58h56v58h24v-84h14v-14h36v14h14v84h28v-40h44v40h20v-150h16v-26h10v-34l6-30 6 30v34h10v26h16v150h26v-66h48v66h22v-100h60v100h24v-44h40v44h20v-82h18v-22h34v22h18v82h30v-52h52v52h24v-30h40v30h104v46"/>
+      </svg>
       <a class="hero__scroll" href="#service" aria-label="Scroll to The Service"><span></span></a>
     </section>
 
@@ -141,6 +158,58 @@
             <p>Leases, renewals and approvals prepared, sent and signed securely, then filed where you can always find them.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- SERVICE LEVELS -->
+    <section class="section section--paper" id="levels">
+      <div class="container narrow center reveal">
+        <p class="eyebrow eyebrow--dark">Levels of Service</p>
+        <h2>As much or as little<br>as your building needs.</h2>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="lead">Every engagement is quoted individually after a private review of your building. There is no obligation, and you can begin with a single service.</p>
+      </div>
+      <div class="container tiers">
+        <article class="tier reveal">
+          <p class="tier__label">For self-managing owners</p>
+          <h3>Building Essentials</h3>
+          <div class="tier__rule" aria-hidden="true"></div>
+          <ul>
+            <li>Collection of rent and common charges</li>
+            <li>Payment of taxes, water, insurance and vendors</li>
+            <li>Monthly owner statement</li>
+            <li>Accountant- and QuickBooks-ready records</li>
+            <li>Leases and documents signed and filed</li>
+          </ul>
+          <a class="tier__link" href="#contact">Inquire</a>
+        </article>
+        <article class="tier tier--feature reveal">
+          <p class="tier__label">Our signature service</p>
+          <h3>Full Concierge Management</h3>
+          <div class="tier__rule" aria-hidden="true"></div>
+          <ul>
+            <li>Everything in Building Essentials</li>
+            <li>A dedicated team and a single point of contact</li>
+            <li>Resident requests, notices and communication</li>
+            <li>Repairs and vendors, documented with photographs</li>
+            <li>Board and owner reporting</li>
+            <li>Ongoing oversight of energy costs</li>
+          </ul>
+          <a class="tier__link" href="#contact">Request a consultation</a>
+        </article>
+        <article class="tier reveal">
+          <p class="tier__label">For commercial and larger sites</p>
+          <h3>Energy &amp; Power Review</h3>
+          <div class="tier__rule" aria-hidden="true"></div>
+          <ul>
+            <li>Review of twelve months of power bills</li>
+            <li>The peak that drives your demand charges, identified</li>
+            <li>A written plan to lower it, often with no new equipment</li>
+            <li>Optional monthly monitoring</li>
+            <li>Guidance on utility programs and Local Law 97</li>
+          </ul>
+          <a class="tier__link" href="#contact">Inquire</a>
+        </article>
       </div>
     </section>
 
@@ -231,6 +300,48 @@
       <p class="band__text reveal">“Every detail handled. Nothing discussed.”</p>
     </section>
 
+    <!-- FAQ -->
+    <section class="section section--paper" id="faq">
+      <div class="container faq">
+        <div class="faq__intro reveal">
+          <p class="eyebrow eyebrow--dark">Questions</p>
+          <h2>What owners<br>often ask.</h2>
+          <div class="rule rule--left" aria-hidden="true"></div>
+          <p class="muted-dark">Anything else, we are glad to answer in person. <a class="text-link" href="#contact">Request a consultation</a>.</p>
+        </div>
+        <div class="faq__list">
+          <details class="qa reveal">
+            <summary>How is Building Butler different from a traditional management company?</summary>
+            <p>We work the way a private concierge does. You have one dedicated team that knows your building, rather than a call center or a rotating account manager. Every repair is documented, every dollar is accounted for, and you receive one clear report each month.</p>
+          </details>
+          <details class="qa reveal">
+            <summary>Do you hold our rent or building funds?</summary>
+            <p>No. Payments go directly to and from your own bank account. We never hold or touch client funds.</p>
+          </details>
+          <details class="qa reveal">
+            <summary>Which buildings do you work with?</summary>
+            <p>Private owners of small residential and mixed-use buildings, condominium and co-op boards, property management firms, and commercial or industrial sites such as warehouses and cold storage, across the five boroughs and Long Island.</p>
+          </details>
+          <details class="qa reveal">
+            <summary>Can we start with just one service?</summary>
+            <p>Yes. Many owners begin with collections and reporting, or with a review of their power bills, and add more over time.</p>
+          </details>
+          <details class="qa reveal">
+            <summary>How do you keep our information private?</summary>
+            <p>Each person sees only what concerns them. Owners see totals rather than their tenants’ personal details, and tenants see only their own account. We never share or sell your information, and we are glad to sign a confidentiality agreement before reviewing any documents.</p>
+          </details>
+          <details class="qa reveal">
+            <summary>Do you guarantee energy savings?</summary>
+            <p>We do not promise a figure in advance. Every saving we report is an estimate, with a range, until your real bills before and after confirm it. Only verified savings count.</p>
+          </details>
+          <details class="qa reveal">
+            <summary>What does it cost?</summary>
+            <p>Fees depend on the building and the services you choose. After a private review we propose a clear scope and fee, and nothing begins until you approve it.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT -->
     <section class="section section--ivory" id="contact">
       <div class="container contact">
@@ -300,11 +411,12 @@
       <nav class="footer__links" aria-label="Footer">
         <a href="#service">The Service</a>
         <a href="#handle">What We Handle</a>
-        <a href="#approach">Our Approach</a>
+        <a href="#levels">Levels of Service</a>
         <a href="#discretion">Discretion</a>
+        <a href="#faq">Questions</a>
         <a href="#contact">Contact</a>
       </nav>
-      <p class="footer__legal">© <span id="year">2026</span> Building Butler. Private building management, New York City.</p>
+      <p class="footer__legal">© <span id="year">2026</span> Building Butler. Private building management, New York City. &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></p>
     </div>
   </footer>
 
