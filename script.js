@@ -1,6 +1,6 @@
-// Building Butler — small, dependency-free interactions.
+// Building Butler: small, dependency-free interactions.
 
-// Where consultation requests are sent. Change this once the domain email is live.
+// Where inquiries go. hello@ starts working once the domain and Google Workspace are set up.
 const CONTACT_EMAIL = "hello@buildingbutlernyc.com";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.querySelector(".nav__toggle");
   const menu = document.getElementById("menu");
 
-  // Solid nav after scrolling past the top of the hero.
+  // Solid nav after scrolling.
   const onScroll = () => nav.classList.toggle("is-solid", window.scrollY > 40);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -29,10 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     items.forEach((el) => io.observe(el));
@@ -40,26 +37,106 @@ document.addEventListener("DOMContentLoaded", () => {
     items.forEach((el) => el.classList.add("is-in"));
   }
 
-  // Contact email link.
+  // ---- Illustrative load curve (made-up numbers) ----
+  const svgW = 300, svgH = 150, yMax = 440;
+  const state = { hvac: true, light: true, lift: true, stagger: false };
+  const bump = (h, center, width) => Math.exp(-((h - center) ** 2) / (2 * width * width));
+  const between = (h, a, b, ramp = 0.75) =>
+    Math.max(0, Math.min(1, (h - a) / ramp + 0.5)) * Math.max(0, Math.min(1, (b - h) / ramp + 0.5));
+
+  const loadAt = (h) => {
+    let kw = 45; // always-on base: pumps, hallways, fridges
+    if (state.hvac) {
+      kw += 120 * between(h, 7, 19) + 25 * bump(h, 15, 2.5);
+      // Everything switching on together at 8 am makes a start-up spike.
+      kw += state.stagger ? 35 * bump(h, 6.5, 1.1) : 120 * bump(h, 8.25, 0.45);
+    }
+    if (state.light) kw += 55 * between(h, 6.5, 22.5) + (state.stagger ? 0 : 20 * bump(h, 8.25, 0.45));
+    if (state.lift) kw += 30 * bump(h, 8.5, 0.8) + 25 * bump(h, 18, 1) + 8 * between(h, 7, 23);
+    return kw;
+  };
+
+  const curveLine = document.querySelector(".curve__line");
+  if (curveLine) {
+    const area = document.querySelector(".curve__area");
+    const peakDot = document.querySelector(".curve__peak");
+    const peakLine = document.querySelector(".curve__peakline");
+    const peakValue = document.getElementById("peak-value");
+    const peakTime = document.getElementById("peak-time");
+    const fmtTime = (h) => {
+      const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+      const ampm = hh < 12 || hh === 24 ? "am" : "pm";
+      const h12 = hh % 12 === 0 ? 12 : hh % 12;
+      return `${h12}:${String(mm).padStart(2, "0")} ${ampm}`;
+    };
+
+    const draw = () => {
+      const pts = [];
+      for (let i = 0; i <= 96; i++) {
+        const h = i / 4;
+        pts.push([ (h / 24) * svgW, svgH - (loadAt(h) / yMax) * svgH, h, loadAt(h) ]);
+      }
+      // Demand is billed on the busiest half hour: average pairs of 15-minute points.
+      let peak = { kw: 0, h: 0, i: 0 };
+      for (let i = 0; i < 96; i += 2) {
+        const avg = (pts[i][3] + pts[i + 1][3] + pts[i + 2][3]) / 3;
+        if (avg > peak.kw) peak = { kw: avg, h: pts[i][2], i: i + 1 };
+      }
+      const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+      curveLine.setAttribute("d", d);
+      area.setAttribute("d", `${d} L${svgW} ${svgH} L0 ${svgH} Z`);
+      const py = svgH - (peak.kw / yMax) * svgH;
+      peakDot.setAttribute("cx", pts[peak.i][0]);
+      peakDot.setAttribute("cy", pts[peak.i][1]);
+      peakLine.setAttribute("y1", py);
+      peakLine.setAttribute("y2", py);
+      peakValue.textContent = Math.round(peak.kw);
+      peakTime.textContent = `at ${fmtTime(peak.h)}`;
+    };
+
+    document.querySelectorAll(".toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sys = btn.dataset.sys;
+        state[sys] = !state[sys];
+        btn.classList.toggle("is-on", state[sys]);
+        btn.setAttribute("aria-pressed", String(state[sys]));
+        const group = document.querySelector(`.sys[data-sys="${sys}"]`);
+        if (group) group.classList.toggle("is-off", !state[sys]);
+        draw();
+      });
+    });
+    draw();
+  }
+
+  // ---- Contact ----
   document.querySelectorAll(".contact-email").forEach((a) => {
     a.href = `mailto:${CONTACT_EMAIL}`;
     a.textContent = CONTACT_EMAIL;
   });
 
-  // Consultation form: opens the visitor's email app with the details filled in.
+  // Buttons that say which service preselect it in the form.
   const form = document.getElementById("consult-form");
+  document.querySelectorAll("[data-topic]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const value = a.dataset.topic === "management" ? "Talk about building management" : "Book a free bill review";
+      const radio = form.querySelector(`input[name="topic"][value="${value}"]`);
+      if (radio) radio.checked = true;
+    });
+  });
+
+  // The form opens the visitor's email app with the details filled in.
+  // It does not claim the message was sent: only the visitor's own Send does that.
   const error = form.querySelector(".form__error");
+  const note = document.getElementById("form-note");
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || "");
-    if (!data.name || !data.name.trim() || !validEmail) {
-      error.hidden = false;
-      return;
-    }
+    if (!data.name || !data.name.trim() || !validEmail) { error.hidden = false; return; }
     error.hidden = true;
-    const subject = `Consultation request: ${data.type}, ${data.borough}`;
+    const subject = `${data.topic}: ${data.type}, ${data.borough}`;
     const body = [
+      `Request: ${data.topic}`,
       `Name: ${data.name}`,
       `Email: ${data.email}`,
       `Property type: ${data.type}`,
@@ -68,7 +145,8 @@ document.addEventListener("DOMContentLoaded", () => {
       data.message || "",
     ].join("\n");
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    form.innerHTML = `<div class="form__thanks"><h3>Thank you.</h3><p>Your email app should open with your inquiry ready to send. We reply personally, usually within one business day.</p></div>`;
+    note.className = "form__done";
+    note.innerHTML = `<strong>One more step.</strong> Your email app should now be open with your message ready. It is sent only when you press Send there. If nothing opened, write to us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
   });
 
   const year = document.getElementById("year");

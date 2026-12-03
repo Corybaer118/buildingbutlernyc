@@ -1,15 +1,19 @@
-/* Simple inner pages (privacy, 404) */
-.page { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
-.page__bar { background: var(--ink); border-bottom: 1px solid var(--line-dark); }
-.page__bar .nav__inner { justify-content: space-between; }
-.page__back { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-soft); }
-.page__back:hover { color: var(--ivory); }
-.page__body { flex: 1; padding: clamp(64px, 10vw, 120px) 0; }
-.page__body h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 1rem; }
-.page__body h2 { font-size: 1.6rem; margin: 2.6rem 0 .8rem; }
-.page__body p, .page__body li { color: var(--muted); }
-.page__body ul { padding-left: 1.2rem; }
-.page__meta { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: #9a7f47; }
-.notfound { text-align: center; display: grid; place-items: center; background: var(--ink); color: var(--ivory); }
-.notfound h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin: 1rem 0 1.4rem; }
-.notfound p { color: var(--muted-light); max-width: 520px; margin: 0 auto 2.4rem; }
+/* Simple inner pages (privacy, 404), same dark theme */
+.page{min-height:100vh;display:flex;flex-direction:column}
+.page__bar{border-bottom:1px solid var(--line)}
+.page__bar .nav__inner{justify-content:space-between}
+.page__back{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.page__back:hover{color:var(--text)}
+.page__body{flex:1;padding:clamp(56px,9vw,104px) 0}
+.narrow{max-width:760px}
+.page__body h1{margin-bottom:18px}
+.page__body h2{font-size:28px;margin:40px 0 12px}
+.page__body p,.page__body li{color:var(--muted)}
+.page__body ul{padding-left:20px}
+.page__body li{margin-bottom:8px}
+.page__meta{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.text-link{color:var(--text)}
+.notfound{text-align:center;display:grid;place-items:center;padding:24px}
+.notfound h1{margin:14px 0 20px}
+.notfound h1 em{display:inline}
+.notfound p{color:var(--muted);max-width:520px;margin:0 auto 32px}
