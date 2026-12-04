@@ -92,6 +92,25 @@ document.addEventListener("DOMContentLoaded", () => {
       peakLine.setAttribute("y2", py);
       peakValue.textContent = Math.round(peak.kw);
       peakTime.textContent = `at ${fmtTime(peak.h)}`;
+      return peak.kw;
+    };
+    const peakDelta = document.getElementById("peak-delta");
+    const update = () => {
+      const now = draw();
+      // Compare with the same systems running without staggering.
+      const staggered = state.stagger;
+      state.stagger = false;
+      const base = draw();
+      state.stagger = staggered;
+      draw();
+      if (!staggered) {
+        peakDelta.textContent = "Try “Stagger start-up” to see the peak come down.";
+      } else {
+        const cut = base - now;
+        peakDelta.innerHTML = cut > 1
+          ? `Staggering cuts the peak by <strong>${Math.round(cut)} kW (${Math.round((cut / base) * 100)}%)</strong>.`
+          : "Little to stagger with these systems off.";
+      }
     };
 
     document.querySelectorAll(".toggle").forEach((btn) => {
@@ -102,10 +121,10 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.setAttribute("aria-pressed", String(state[sys]));
         const group = document.querySelector(`.sys[data-sys="${sys}"]`);
         if (group) group.classList.toggle("is-off", !state[sys]);
-        draw();
+        update();
       });
     });
-    draw();
+    update();
   }
 
   // ---- Contact ----
@@ -124,6 +143,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const billField = document.getElementById("bill-field");
+  const syncTopic = () => {
+    const isBill = form.querySelector('input[name="topic"]:checked').value.startsWith("Book");
+    billField.hidden = !isBill;
+  };
+  form.querySelectorAll('input[name="topic"]').forEach((r) => r.addEventListener("change", syncTopic));
+  document.querySelectorAll("[data-topic]").forEach((a) => a.addEventListener("click", syncTopic));
+  syncTopic();
+
+  // Sticky phone button: hide it once the form is on screen.
+  const cta = document.querySelector(".mobile-cta");
+  if (cta && "IntersectionObserver" in window) {
+    const visible = new Set();
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      cta.classList.toggle("is-hidden", visible.size > 0);
+    }, { threshold: 0.05 });
+    watch.observe(document.querySelector(".hero__actions"));
+    watch.observe(document.getElementById("contact"));
+  }
+
   // The form opens the visitor's email app with the details filled in.
   // It does not claim the message was sent: only the visitor's own Send does that.
   const error = form.querySelector(".form__error");
@@ -139,11 +179,13 @@ document.addEventListener("DOMContentLoaded", () => {
       `Request: ${data.topic}`,
       `Name: ${data.name}`,
       `Email: ${data.email}`,
+      data.phone ? `Phone: ${data.phone}` : null,
+      data.topic.startsWith("Book") ? `Typical monthly power bill: ${data.bill}` : null,
       `Property type: ${data.type}`,
       `Location: ${data.borough}`,
       "",
       data.message || "",
-    ].join("\n");
+    ].filter((line) => line !== null).join("\n");
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     note.className = "form__done";
     note.innerHTML = `<strong>One more step.</strong> Your email app should now be open with your message ready. It is sent only when you press Send there. If nothing opened, write to us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;

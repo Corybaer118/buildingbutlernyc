@@ -99,6 +99,7 @@
               </svg>
               <div class="curve__axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
               <p class="curve__readout">Peak <strong id="peak-value">—</strong> kW <span id="peak-time"></span></p>
+              <p class="curve__delta" id="peak-delta" aria-live="polite">Try “Stagger start-up” to see the peak come down.</p>
             </div>
           </div>
           <div class="toggles" role="group" aria-label="Building systems">
@@ -109,6 +110,20 @@
           </div>
           <figcaption id="cutaway-cap">Turn systems on and off to see how the day’s power use changes. The highest point sets the demand charge for the month. Made-up numbers, for illustration only.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- WHO IT'S FOR -->
+    <section class="fit" aria-label="Who we work with">
+      <div class="container fit__inner">
+        <p class="fit__label">Who we work with</p>
+        <ul class="fit__list">
+          <li>Small residential buildings</li>
+          <li>Co-op and condo boards</li>
+          <li>Mixed-use buildings</li>
+          <li>Commercial and industrial sites</li>
+          <li>Property managers</li>
+        </ul>
       </div>
     </section>
 
@@ -310,6 +325,20 @@
             <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
           </div>
           <div class="field">
+            <label for="phone">Phone <span class="opt">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(212) 555-0100">
+          </div>
+          <div class="field" id="bill-field">
+            <label for="bill">Typical monthly power bill</label>
+            <select id="bill" name="bill">
+              <option>Not sure</option>
+              <option>Under $2,000</option>
+              <option>$2,000 – $10,000</option>
+              <option>$10,000 – $50,000</option>
+              <option>Over $50,000</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="type">Property type</label>
             <select id="type" name="type">
               <option>Small residential building</option>
@@ -320,7 +349,7 @@
               <option>Other</option>
             </select>
           </div>
-          <div class="field">
+          <div class="field" id="borough-field">
             <label for="borough">Location</label>
             <select id="borough" name="borough">
               <option>Manhattan</option>
@@ -342,6 +371,8 @@
       </div>
     </section>
   </main>
+
+  <a class="mobile-cta btn btn--gold" href="#contact" data-topic="bill">Book a Free Bill Review</a>
 
   <footer class="footer">
     <div class="container footer__inner">
