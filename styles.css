@@ -137,6 +137,20 @@ p{margin:0 0 14px}
 .bill__mid{font:500 20px/1.2 var(--serif);margin:6px 0 0}
 .bill__foot{font-size:13px;color:var(--dim);margin:12px 0 0}
 
+/* Quick bill check */
+.section--tight{padding:clamp(56px,7vw,88px) 0}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.check__copy p:not(.eyebrow){color:var(--muted)}
+.check__copy h2{margin-bottom:20px}
+.check__tool{display:grid;gap:22px;background:var(--panel);border:1px solid var(--line-strong);border-radius:8px;padding:26px}
+.field input[type=range]{padding:0;border:0;background:none;box-shadow:none;accent-color:var(--text);height:28px}
+.check__scale{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:-4px}
+.check__out{border-top:1px solid var(--line);padding-top:18px}
+.check__big{font:500 34px/1.1 var(--serif);margin:0;font-variant-numeric:tabular-nums}
+.check__big span{font:400 15px var(--sans);color:var(--muted);margin-left:4px}
+.check__year{margin:6px 0 0;color:var(--muted);font-size:15px;min-height:1.4em}
+.check__foot{font-size:13px;color:var(--dim);margin:0}
+
 /* Flow */
 .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .flow__step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px}
@@ -231,7 +245,7 @@ p{margin:0 0 14px}
   .nav__menu .btn{margin-top:18px}
 }
 @media (max-width:1020px){
-  .hero__grid,.bill-wrap,.faq,.contact{grid-template-columns:1fr;gap:40px}
+  .hero__grid,.bill-wrap,.check,.faq,.contact{grid-template-columns:1fr;gap:40px}
   .flow{grid-template-columns:1fr}
 }
 @media (max-width:760px){
@@ -252,5 +266,5 @@ p{margin:0 0 14px}
   .curve{height:140px}
   .hero__actions .btn{width:100%}
   .person{flex-direction:column}
-  .bill{padding:20px}
+  .bill,.check__tool{padding:20px}
 }

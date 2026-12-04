@@ -127,6 +127,35 @@ document.addEventListener("DOMContentLoaded", () => {
     update();
   }
 
+  // ---- Quick bill check: rough arithmetic only ----
+  const demandIn = document.getElementById("check-demand");
+  const cutIn = document.getElementById("check-cut");
+  let checkSummary = "";
+  if (demandIn && cutIn) {
+    const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+    const monthOut = document.getElementById("check-month");
+    const yearOut = document.getElementById("check-year");
+    const cutOut = document.getElementById("check-cut-out");
+    const runCheck = () => {
+      const cut = Number(cutIn.value);
+      cutOut.textContent = `${cut}%`;
+      const demand = Number(String(demandIn.value).replace(/[^0-9.]/g, ""));
+      if (!demand || demand <= 0) {
+        monthOut.textContent = "Enter an amount";
+        yearOut.textContent = "";
+        checkSummary = "";
+        return;
+      }
+      const month = demand * cut / 100;
+      monthOut.innerHTML = `${money(month)}<span>/month</span>`;
+      yearOut.textContent = `About ${money(month * 12)} a year, if every month looked like this one.`;
+      checkSummary = `From the bill check on your site: demand charges of about ${money(demand)} on my last bill.`;
+    };
+    demandIn.addEventListener("input", runCheck);
+    cutIn.addEventListener("input", runCheck);
+    runCheck();
+  }
+
   // ---- Contact ----
   document.querySelectorAll(".contact-email").forEach((a) => {
     a.href = `mailto:${CONTACT_EMAIL}`;
@@ -140,6 +169,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const value = a.dataset.topic === "management" ? "Talk about building management" : "Book a free bill review";
       const radio = form.querySelector(`input[name="topic"][value="${value}"]`);
       if (radio) radio.checked = true;
+      // Carry the bill-check figure into an empty message box.
+      const msg = document.getElementById("message");
+      if (checkSummary && a.closest("#check") && msg && !msg.value.trim()) msg.value = checkSummary;
     });
   });
 
@@ -162,6 +194,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { threshold: 0.05 });
     watch.observe(document.querySelector(".hero__actions"));
     watch.observe(document.getElementById("contact"));
+    const checkBtn = document.querySelector("#check .btn");
+    if (checkBtn) watch.observe(checkBtn);
   }
 
   // The form opens the visitor's email app with the details filled in.

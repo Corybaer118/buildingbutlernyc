@@ -17,6 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"Building Butler","description":"Building management and energy bill review for New York City buildings.","areaServed":{"@type":"City","name":"New York"},"founder":[{"@type":"Person","name":"Siyu (Spark) Chen"},{"@type":"Person","name":"Cory Baer"}]}
+  </script>
 </head>
 <body>
 
@@ -197,6 +200,37 @@
       </div>
     </section>
 
+    <!-- QUICK CHECK -->
+    <section class="section section--tight" id="check" aria-labelledby="check-title">
+      <div class="container">
+        <div class="check reveal">
+          <div class="check__copy">
+            <p class="eyebrow">Check your own bill</p>
+            <h2 id="check-title">What is a smaller peak worth to you?</h2>
+            <p>Find the demand charges on your last bill, usually a line called “Demand” or “Delivery demand,” and type the dollar amount. Then choose how much the peak might come down.</p>
+          </div>
+          <form class="check__tool" id="check-form" novalidate>
+            <div class="field">
+              <label for="check-demand">Demand charges on your last bill ($)</label>
+              <input id="check-demand" type="number" inputmode="decimal" min="0" step="1" placeholder="For example, 5,000">
+            </div>
+            <div class="field">
+              <label for="check-cut">Peak lowered by <strong id="check-cut-out">10%</strong></label>
+              <input id="check-cut" type="range" min="5" max="25" step="1" value="10">
+              <div class="check__scale" aria-hidden="true"><span>5%</span><span>25%</span></div>
+            </div>
+            <div class="check__out" aria-live="polite">
+              <p class="bill__label">Rough saving</p>
+              <p class="check__big" id="check-month">Enter an amount</p>
+              <p class="check__year" id="check-year"></p>
+            </div>
+            <p class="check__foot">Rough arithmetic: demand charges tend to rise and fall with the peak. Real rates change by season and by tier, so the free review gives the real number.</p>
+            <a class="btn btn--gold btn--block" href="#contact" data-topic="bill">Book a Free Bill Review</a>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- HOW WE HELP -->
     <section class="section" id="how">
       <div class="container">
@@ -208,7 +242,7 @@
           <li class="flow__step reveal">
             <span class="flow__status">Step 1 · Bill received</span>
             <h3>Send us your bills</h3>
-            <p>Ideally twelve months of power bills, plus anything about the building you would like us to look at. We are glad to sign a confidentiality agreement first.</p>
+            <p>Ideally twelve months of power bills, plus anything about the building you would like us to look at. If your utility offers a usage download (Con Edison calls it Green Button), send that too: it shows the peak to the quarter hour. We are glad to sign a confidentiality agreement first.</p>
             <p class="flow__meta"><span>Owner</span> You</p>
           </li>
           <li class="flow__step reveal">
