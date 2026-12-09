@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Building Butler | Building Management and Energy, New York City</title>
-  <meta name="description" content="Building Butler runs New York buildings with one discreet point of contact, and lowers the electric bill by finding the peak that drives demand charges.">
+  <meta name="description" content="Building Butler runs New York buildings with one discreet point of contact, and reads the electric bill to find the peak that drives demand charges.">
   <meta name="robots" content="noindex, nofollow">
   <meta property="og:title" content="Building Butler | Building management and energy, New York">
   <meta property="og:description" content="Your building, handled, including the electric bill.">
@@ -43,7 +43,7 @@
         <a href="#how">How We Help</a>
         <a href="#team">Team</a>
         <a href="#faq">Questions</a>
-        <a class="btn btn--gold btn--sm" href="#contact" data-topic="bill">Book a Free Bill Review</a>
+        <a class="btn btn--gold btn--sm" href="#contact" data-topic="bill">Book a Bill Check</a>
       </nav>
     </div>
   </header>
@@ -58,7 +58,7 @@
           <h1>Your building, handled. <em>Including the electric bill.</em></h1>
           <p class="hero__lead">One discreet point of contact for the rent, the repairs and the books, and a careful read of your power bill to find the peak that drives your demand charges.</p>
           <div class="hero__actions">
-            <a class="btn btn--gold" href="#contact" data-topic="bill">Book a Free Bill Review</a>
+            <a class="btn btn--gold" href="#contact" data-topic="bill">Book a Bill Check</a>
             <a class="btn btn--ghost" href="#contact" data-topic="management">Talk to Us About Management</a>
           </div>
         </div>
@@ -136,7 +136,7 @@
         <div class="head reveal">
           <p class="eyebrow">What we do</p>
           <h2>Two services, one team.</h2>
-          <p class="sub">Take one or both. Many owners start with a free review of their power bill.</p>
+          <p class="sub">Take one or both. Many owners start with a bill check: one review of their power bill, answered on one page.</p>
         </div>
         <div class="duo">
           <article class="duo__col reveal">
@@ -156,11 +156,11 @@
             <p class="duo__lead">For commercial, industrial and larger residential buildings. We read the bill the way the utility does, then help you pay less of it.</p>
             <ul class="list">
               <li><strong>Peak demand.</strong> We read twelve months of bills, find the busiest 15 or 30 minutes that sets your demand charge, and help you lower it, often by changing when equipment runs rather than buying new equipment.</li>
-              <li><strong>Battery and solar fit.</strong> We check whether a battery or solar would pay off for your building, and work with partner firms if it would. We do not sell equipment.</li>
+              <li><strong>Measure before changing anything.</strong> If a building looks promising after the bill check, we can put our own meters in for a short period to see exactly when the peak happens. We do not sell equipment.</li>
               <li><strong>Local Law 97.</strong> We help you understand your building’s carbon limits and plan ahead for the stricter limits that start in 2030.</li>
-              <li><strong>Honest results.</strong> Every saving is an estimate, with a range, until your next bills confirm it.</li>
+              <li><strong>No promises up front.</strong> We do not quote savings before we have seen your data. We diagnose first and let the numbers make the case.</li>
             </ul>
-            <a class="link-arrow" href="#contact" data-topic="bill">Book a free bill review</a>
+            <a class="link-arrow" href="#contact" data-topic="bill">Book a bill check</a>
           </article>
         </div>
       </div>
@@ -189,13 +189,8 @@
             <div class="is-peak"><dt>Demand charge</dt><dd>Set by the month’s single highest half hour</dd></div>
             <div><dt>Demand share of this bill</dt><dd class="num">58.4%</dd></div>
             <div class="is-peak"><dt>Billed peak</dt><dd class="num">570.96 kW</dd></div>
-            <div><dt>Peak after staggering loads</dt><dd class="num">510.96 kW</dd></div>
           </dl>
-          <div class="bill__result">
-            <div><p class="bill__label">Estimated saving</p><p class="bill__big">$3,013<span>/month</span></p></div>
-            <div><p class="bill__label">Range, per year</p><p class="bill__mid">$18,076 – $54,229</p></div>
-          </div>
-          <p class="bill__foot">Estimate only. Real bills before and after decide; until then the verified saving is $0.</p>
+          <p class="bill__foot">Example only. A bill check shows where your own peak sits and what it costs you each month.</p>
         </div>
       </div>
     </section>
@@ -206,26 +201,25 @@
         <div class="check reveal">
           <div class="check__copy">
             <p class="eyebrow">Check your own bill</p>
-            <h2 id="check-title">What is a smaller peak worth to you?</h2>
-            <p>Find the demand charges on your last bill, usually a line called “Demand” or “Delivery demand,” and type the dollar amount. Then choose how much the peak might come down.</p>
+            <h2 id="check-title">How much of your bill is the peak?</h2>
+            <p>Take your last power bill. Type the total, then the demand charges, usually a line called “Demand” or “Delivery demand.” The bigger the demand share, the more one busy half hour is costing you.</p>
           </div>
           <form class="check__tool" id="check-form" novalidate>
             <div class="field">
-              <label for="check-demand">Demand charges on your last bill ($)</label>
-              <input id="check-demand" type="number" inputmode="decimal" min="0" step="1" placeholder="For example, 5,000">
+              <label for="check-total">Total of your last bill ($)</label>
+              <input id="check-total" type="number" inputmode="decimal" min="0" step="1" placeholder="For example, 12,000">
             </div>
             <div class="field">
-              <label for="check-cut">Peak lowered by <strong id="check-cut-out">10%</strong></label>
-              <input id="check-cut" type="range" min="5" max="25" step="1" value="10">
-              <div class="check__scale" aria-hidden="true"><span>5%</span><span>25%</span></div>
+              <label for="check-demand">Demand charges on that bill ($)</label>
+              <input id="check-demand" type="number" inputmode="decimal" min="0" step="1" placeholder="For example, 5,000">
             </div>
             <div class="check__out" aria-live="polite">
-              <p class="bill__label">Rough saving</p>
-              <p class="check__big" id="check-month">Enter an amount</p>
-              <p class="check__year" id="check-year"></p>
+              <p class="bill__label">Demand share of your bill</p>
+              <p class="check__big" id="check-share">Enter both amounts</p>
+              <p class="check__year" id="check-note"></p>
             </div>
-            <p class="check__foot">Rough arithmetic: demand charges tend to rise and fall with the peak. Real rates change by season and by tier, so the free review gives the real number.</p>
-            <a class="btn btn--gold btn--block" href="#contact" data-topic="bill">Book a Free Bill Review</a>
+            <p class="check__foot">Nothing you type here leaves your browser. A bill check reads the whole bill, finds the half hour behind the charge and tells you whether it looks worth acting on.</p>
+            <a class="btn btn--gold btn--block" href="#contact" data-topic="bill">Book a Bill Check</a>
           </form>
         </div>
       </div>
@@ -253,8 +247,8 @@
           </li>
           <li class="flow__step reveal">
             <span class="flow__status">Step 3 · Report ready</span>
-            <h3>A one-page action list</h3>
-            <p>What to change, what it should save, and how we will check it against your next bills. If you would like management too, we propose a scope and fee. Nothing starts until you approve it.</p>
+            <h3>A one-page answer</h3>
+            <p>A one-page answer in plain words, and a short call to walk through it: where your peak is, what it costs you, and whether it looks worth acting on. If you would like management too, we propose a scope and fee. Nothing starts until you approve it.</p>
             <p class="flow__meta"><span>Next step</span> Your decision</p>
           </li>
         </ol>
@@ -301,11 +295,11 @@
         <div class="faq__list">
           <details class="qa reveal">
             <summary>Can we start with just one building, or one service?</summary>
-            <p>Yes. Many owners start with a free review of one building’s power bills, or with collections and monthly reporting, and add more over time.</p>
+            <p>Yes. Many owners start with a bill check on one building, or with collections and monthly reporting, and add more over time.</p>
           </details>
           <details class="qa reveal">
-            <summary>What does the free bill review include?</summary>
-            <p>We read your recent power bills, find the peak behind your demand charge and tell you whether it looks worth acting on. There is no cost and no obligation.</p>
+            <summary>What does the bill check include?</summary>
+            <p>We read your recent power bills, find the peak behind your demand charge and send a one-page answer in plain words, followed by a short call to walk through it. No obligation to do anything after.</p>
           </details>
           <details class="qa reveal">
             <summary>How is this different from a traditional management company?</summary>
@@ -321,11 +315,11 @@
           </details>
           <details class="qa reveal">
             <summary>Do you guarantee energy savings?</summary>
-            <p>No. We give an estimate with a range, then check it against your real bills. Only verified savings count.</p>
+            <p>No. We do not quote savings before we have seen your data. The bill check tells you where the cost comes from; if a change looks worthwhile, we measure first and check the result against your real bills.</p>
           </details>
           <details class="qa reveal">
             <summary>What does it cost?</summary>
-            <p>The bill review is free. Other work is quoted for your building after a short conversation, and nothing begins until you approve it.</p>
+            <p>The bill check is a fixed price, agreed before we start. Other work is quoted for your building after a short conversation, and nothing begins until you approve it.</p>
           </details>
         </div>
       </div>
@@ -336,7 +330,7 @@
       <div class="container contact">
         <div class="contact__intro reveal">
           <p class="eyebrow">Get in touch</p>
-          <h2>Book a free bill review, or tell us about your building.</h2>
+          <h2>Book a bill check, or tell us about your building.</h2>
           <p>A member of our team will reply personally. Every inquiry is kept confidential.</p>
           <dl class="contact__details">
             <div><dt>Service area</dt><dd>Manhattan, Brooklyn, Queens, the Bronx, Staten Island and Long Island</dd></div>
@@ -347,7 +341,7 @@
         <form class="form reveal" id="consult-form" novalidate>
           <fieldset class="field field--full topic">
             <legend>I’d like to</legend>
-            <label class="chip"><input type="radio" name="topic" value="Book a free bill review" checked><span>Book a free bill review</span></label>
+            <label class="chip"><input type="radio" name="topic" value="Book a bill check" checked><span>Book a bill check</span></label>
             <label class="chip"><input type="radio" name="topic" value="Talk about building management"><span>Talk about management</span></label>
           </fieldset>
           <div class="field">
@@ -406,7 +400,7 @@
     </section>
   </main>
 
-  <a class="mobile-cta btn btn--gold" href="#contact" data-topic="bill">Book a Free Bill Review</a>
+  <a class="mobile-cta btn btn--gold" href="#contact" data-topic="bill">Book a Bill Check</a>
 
   <footer class="footer">
     <div class="container footer__inner">

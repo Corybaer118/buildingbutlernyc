@@ -127,32 +127,31 @@ document.addEventListener("DOMContentLoaded", () => {
     update();
   }
 
-  // ---- Quick bill check: rough arithmetic only ----
+  // ---- Quick bill check: what share of the bill is demand ----
+  const totalIn = document.getElementById("check-total");
   const demandIn = document.getElementById("check-demand");
-  const cutIn = document.getElementById("check-cut");
   let checkSummary = "";
-  if (demandIn && cutIn) {
+  if (totalIn && demandIn) {
     const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
-    const monthOut = document.getElementById("check-month");
-    const yearOut = document.getElementById("check-year");
-    const cutOut = document.getElementById("check-cut-out");
+    const num = (el) => Number(String(el.value).replace(/[^0-9.]/g, ""));
+    const shareOut = document.getElementById("check-share");
+    const noteOut = document.getElementById("check-note");
     const runCheck = () => {
-      const cut = Number(cutIn.value);
-      cutOut.textContent = `${cut}%`;
-      const demand = Number(String(demandIn.value).replace(/[^0-9.]/g, ""));
-      if (!demand || demand <= 0) {
-        monthOut.textContent = "Enter an amount";
-        yearOut.textContent = "";
-        checkSummary = "";
-        return;
-      }
-      const month = demand * cut / 100;
-      monthOut.innerHTML = `${money(month)}<span>/month</span>`;
-      yearOut.textContent = `About ${money(month * 12)} a year, if every month looked like this one.`;
-      checkSummary = `From the bill check on your site: demand charges of about ${money(demand)} on my last bill.`;
+      const total = num(totalIn), demand = num(demandIn);
+      checkSummary = "";
+      if (!total || !demand) { shareOut.textContent = "Enter both amounts"; noteOut.textContent = ""; return; }
+      if (demand > total) { shareOut.textContent = "Check the numbers"; noteOut.textContent = "Demand charges can’t be more than the whole bill."; return; }
+      const share = (demand / total) * 100;
+      shareOut.textContent = `${share.toFixed(0)}%`;
+      noteOut.textContent = share >= 30
+        ? "A large share. The peak is likely worth a closer look."
+        : share >= 15
+          ? "A meaningful share. Worth knowing what sets it."
+          : "A smaller share. Energy use, not the peak, drives most of this bill.";
+      checkSummary = `From the bill check on your site: last bill about ${money(total)}, of which demand charges about ${money(demand)} (${share.toFixed(0)}%).`;
     };
+    totalIn.addEventListener("input", runCheck);
     demandIn.addEventListener("input", runCheck);
-    cutIn.addEventListener("input", runCheck);
     runCheck();
   }
 
@@ -166,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("consult-form");
   document.querySelectorAll("[data-topic]").forEach((a) => {
     a.addEventListener("click", () => {
-      const value = a.dataset.topic === "management" ? "Talk about building management" : "Book a free bill review";
+      const value = a.dataset.topic === "management" ? "Talk about building management" : "Book a bill check";
       const radio = form.querySelector(`input[name="topic"][value="${value}"]`);
       if (radio) radio.checked = true;
       // Carry the bill-check figure into an empty message box.
