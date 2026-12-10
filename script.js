@@ -201,11 +201,35 @@ document.addEventListener("DOMContentLoaded", () => {
   // It does not claim the message was sent: only the visitor's own Send does that.
   const error = form.querySelector(".form__error");
   const note = document.getElementById("form-note");
+  const clearInvalid = (field) => {
+    field.removeAttribute("aria-invalid");
+    field.removeAttribute("aria-describedby");
+  };
+  // Drop the red outline as soon as the person starts fixing the field.
+  form.addEventListener("input", (e) => {
+    if (!e.target.hasAttribute("aria-invalid")) return;
+    clearInvalid(e.target);
+    if (!form.querySelector("[aria-invalid]")) error.hidden = true;
+  });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || "");
-    if (!data.name || !data.name.trim() || !validEmail) { error.hidden = false; return; }
+    // Say exactly what is missing, mark that field and move the cursor to it.
+    const problems = [];
+    if (!data.name || !data.name.trim()) problems.push([form.elements.name, "your name"]);
+    if (!validEmail) problems.push([form.elements.email, "a valid email address"]);
+    [form.elements.name, form.elements.email].forEach(clearInvalid);
+    if (problems.length) {
+      error.textContent = `Please add ${problems.map((p) => p[1]).join(" and ")}.`;
+      error.hidden = false;
+      problems.forEach(([field]) => {
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-describedby", error.id);
+      });
+      problems[0][0].focus();
+      return;
+    }
     error.hidden = true;
     const subject = `${data.topic}: ${data.type}, ${data.borough}`;
     const body = [

@@ -205,6 +205,7 @@ p{margin:0 0 14px}
 .chip input:checked+span{border-color:var(--text);color:var(--text);background:rgba(232,236,241,.08)}
 .chip input:focus-visible+span{outline:2px solid var(--text);outline-offset:2px}
 .form__error{grid-column:1/-1;color:#f0a8a0;font-size:14px;margin:0}
+.field input[aria-invalid="true"]{border-color:#f0a8a0}
 .form .btn{grid-column:1/-1}
 .form__note{grid-column:1/-1;font-size:13px;color:var(--dim);margin:0;text-align:center}
 .form__done{grid-column:1/-1;border:1px solid var(--line-strong);border-radius:6px;padding:16px 18px;font-size:15px;color:var(--muted);margin:0}
