@@ -3,6 +3,9 @@
 // Where inquiries go. hello@ starts working once the domain and Google Workspace are set up.
 const CONTACT_EMAIL = "hello@buildingbutlernyc.com";
 
+// Lets the stylesheet know the fade-in can safely hide sections.
+document.documentElement.classList.add("js");
+
 document.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector(".nav");
   const toggle = document.querySelector(".nav__toggle");
