@@ -1,7 +1,9 @@
 // Building Butler: small, dependency-free interactions.
 
-// Where inquiries go. hello@ starts working once the domain and Google Workspace are set up.
+// Where inquiries go. Set EMAIL_LIVE to true only after the domain is bought and a test
+// message to hello@ has arrived. Until then the form copies the message and sends nothing.
 const CONTACT_EMAIL = "hello@buildingbutlernyc.com";
+const EMAIL_LIVE = false;
 
 // Lets the stylesheet know the fade-in can safely hide sections.
 document.documentElement.classList.add("js");
@@ -159,10 +161,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ---- Contact ----
-  document.querySelectorAll(".contact-email").forEach((a) => {
-    a.href = `mailto:${CONTACT_EMAIL}`;
-    a.textContent = CONTACT_EMAIL;
-  });
+  if (EMAIL_LIVE) {
+    document.querySelectorAll(".contact-email").forEach((el) => {
+      const a = document.createElement("a");
+      a.href = `mailto:${CONTACT_EMAIL}`;
+      a.textContent = CONTACT_EMAIL;
+      el.replaceChildren(a);
+    });
+    document.querySelector('#consult-form button[type="submit"]').textContent = "Send";
+    document.getElementById("form-note").textContent = "This opens your email app with your details filled in, ready to send.";
+  }
 
   // Buttons that say which service preselect it in the form.
   const form = document.getElementById("consult-form");
@@ -214,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearInvalid(e.target);
     if (!form.querySelector("[aria-invalid]")) error.hidden = true;
   });
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || "");
@@ -246,6 +254,23 @@ document.addEventListener("DOMContentLoaded", () => {
       "",
       data.message || "",
     ].filter((line) => line !== null).join("\n");
+    if (!EMAIL_LIVE) {
+      const message = `${subject}\n\n${body}`;
+      let copied = false;
+      try { await navigator.clipboard.writeText(message); copied = true; } catch (err) { /* shown below instead */ }
+      note.className = "form__done";
+      note.innerHTML = `<strong>Nothing has been sent.</strong> ${copied ? "Your message is copied." : "Select and copy the message below."} Paste it into an email or text to Spark or Cory.`;
+      if (!copied) {
+        const box = document.createElement("textarea");
+        box.readOnly = true;
+        box.rows = 8;
+        box.value = message;
+        box.setAttribute("aria-label", "Your message, ready to copy");
+        note.append(box);
+        box.select();
+      }
+      return;
+    }
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     note.className = "form__done";
     note.innerHTML = `<strong>One more step.</strong> Your email app should now be open with your message ready. It is sent only when you press Send there. If nothing opened, write to us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
