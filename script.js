@@ -144,7 +144,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const runCheck = () => {
       const total = num(totalIn), demand = num(demandIn);
       checkSummary = "";
-      if (!total || !demand) { shareOut.textContent = "Enter both amounts"; noteOut.textContent = ""; return; }
+      // A typed 0 is a real answer (no demand line on the bill); an empty box is not.
+      const hasDemand = /[0-9]/.test(demandIn.value);
+      if (!total || !hasDemand) { shareOut.textContent = "Enter both amounts"; noteOut.textContent = ""; return; }
+      if (!demand) {
+        shareOut.textContent = "0%";
+        noteOut.textContent = "No demand charge on this bill means there is no billed peak to lower. It is likely billed mainly on energy use.";
+        return;
+      }
       if (demand > total) { shareOut.textContent = "Check the numbers"; noteOut.textContent = "Demand charges can’t be more than the whole bill."; return; }
       const share = (demand / total) * 100;
       shareOut.textContent = `${share.toFixed(0)}%`;
