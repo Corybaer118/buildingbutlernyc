@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("consult-form");
   document.querySelectorAll("[data-topic]").forEach((a) => {
     a.addEventListener("click", () => {
-      const value = a.dataset.topic === "management" ? "Talk about building management" : "Book a bill check";
+      const value = a.dataset.topic === "question" ? "Ask a question" : "Request a review";
       const radio = form.querySelector(`input[name="topic"][value="${value}"]`);
       if (radio) radio.checked = true;
       // Carry the bill-check figure into an empty message box.
@@ -194,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const billField = document.getElementById("bill-field");
   const syncTopic = () => {
-    const isBill = form.querySelector('input[name="topic"]:checked').value.startsWith("Book");
+    const isBill = form.querySelector('input[name="topic"]:checked').value.startsWith("Request");
     billField.hidden = !isBill;
   };
   form.querySelectorAll('input[name="topic"]').forEach((r) => r.addEventListener("change", syncTopic));
@@ -255,7 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `Name: ${data.name}`,
       `Email: ${data.email}`,
       data.phone ? `Phone: ${data.phone}` : null,
-      data.topic.startsWith("Book") ? `Typical monthly power bill: ${data.bill}` : null,
+      data.topic.startsWith("Request") ? `Typical monthly power bill: ${data.bill}` : null,
       `Property type: ${data.type}`,
       `Location: ${data.borough}`,
       "",
