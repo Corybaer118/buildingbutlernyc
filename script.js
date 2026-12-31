@@ -27,7 +27,15 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
   menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  // Escape closes an open menu and returns focus to its button, so keyboard users keep their place.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !nav.classList.contains("is-open")) return;
+    setOpen(false);
+    toggle.focus();
+  });
+  // Widening past the menu breakpoint (rotating a tablet) must not leave the page scroll-locked.
+  // Keep this width in step with the max-width:1100px rule in styles.css.
+  window.matchMedia("(min-width: 1101px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
 
   // Gentle reveal on scroll.
   const items = document.querySelectorAll(".reveal");
